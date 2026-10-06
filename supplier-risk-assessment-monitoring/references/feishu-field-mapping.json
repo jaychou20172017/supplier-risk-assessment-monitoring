@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "base_url": "",
+  "sync_enabled": false,
+  "tables": {
+    "suppliers": {
+      "table_id": "",
+      "key": "供应商编号",
+      "fields": {
+        "supplier_id": "供应商编号",
+        "name": "供应商名称",
+        "country": "国家或地区代码",
+        "registration_id": "统一社会信用代码或境外注册号",
+        "aliases": "别名或英文名",
+        "category": "采购品类",
+        "owner": "内部负责人",
+        "critical": "是否关键供应商",
+        "enabled": "是否启用监控"
+      },
+      "boolean_options": {
+        "yes": "是",
+        "no": "否"
+      }
+    },
+    "checks": {
+      "table_id": "",
+      "key": "检查编号",
+      "key_rule": "task_id + ':' + supplier_id",
+      "fields": {
+        "task_id": "任务编号",
+        "supplier_id": "供应商编号",
+        "checked_at": "检查时间",
+        "result": "检查结果",
+        "snapshot": "供应商快照"
+      },
+      "notes": "供应商名称取检查时快照；覆盖情况需保留各来源未覆盖说明。任务完成不等于风险已核实。"
+    },
+    "events": {
+      "table_id": "",
+      "key": "事件编号",
+      "key_rule": "JSON array [supplier_id,event_key,version] serialized compactly",
+      "fields": {
+        "supplier_id": "供应商编号",
+        "event_key": "事件唯一标识",
+        "version": "版本",
+        "found_at": "发现时间",
+        "unread": "是否未读",
+        "category": "风险类别",
+        "level": "风险等级",
+        "verification": "核实状态",
+        "summary": "事件摘要",
+        "url": "来源链接",
+        "event_date": "发布日期"
+      },
+      "category_options": {
+        "news": "负面新闻",
+        "litigation": "诉讼",
+        "environment": "环保处罚",
+        "financial": "财务状况",
+        "sanctions": "制裁名单",
+        "esg": "ESG"
+      },
+      "level_options": {
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "verification_options": {
+        "confirmed": "已核实",
+        "pending": "待核实",
+        "insufficient": "信息不足"
+      },
+      "notes": "缺少核实状态时使用信息不足；来源事件日不一定是发布日期，应保留原字段含义说明。同步更新不得覆盖用户填写的处理状态和处理备注。"
+    }
+  },
+  "notes": "仅为字段映射配置，不含凭据，不执行同步。日期写入API前转换为飞书要求的时间格式；需配置认证并核实字段类型后启用。"
+}
