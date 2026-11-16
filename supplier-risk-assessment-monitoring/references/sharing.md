@@ -1,3 +1,5 @@
+[English](en/sharing.md)
+
 # 共享存储与 Agent 适配
 
 ## 飞书多维表格

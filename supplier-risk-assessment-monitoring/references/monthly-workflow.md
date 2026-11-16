@@ -1,3 +1,5 @@
+[English](en/monthly-workflow.md)
+
 # 月度操作流程
 
 在执行电脑加载/调用本skill时检查到期情况。打开Agent本身不保证触发：没有加载钩子的平台需显式调用。联网检查由Agent执行，本地脚本管理任务和证据。

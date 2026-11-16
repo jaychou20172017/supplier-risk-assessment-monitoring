@@ -3,6 +3,9 @@ name: supplier-risk-assessment-monitoring
 description: 为 sourcing 导入国内外供应商 Excel，按统一周期检查公开风险信息，记录证据、覆盖情况和预警。用于供应商主体风险评估、月度监控、频率调整和预警查询。
 ---
 
+[English](SKILL.en.md)
+
+
 # 供应商风险评估与监控
 
 支持约 1000 家供应商，默认每月一次。只监控供应商主体，别名用于匹配。打开 Agent 并加载本 skill 后才检查到期任务，不安装开机任务或云端服务。

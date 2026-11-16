@@ -1,3 +1,5 @@
+[English](requirements.en.md)
+
 # 需求说明
 
 整理日期：2026-10-04（Asia/Shanghai）

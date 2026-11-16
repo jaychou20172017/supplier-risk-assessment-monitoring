@@ -1,0 +1,13 @@
+# Operations
+
+[中文](../operations.md)
+
+Run `python3 scripts/check_runtime.py` (Windows: `py -3`) from the skill folder. Use Python 3.10+ and a virtual environment; install openpyxl, python-docx and Pillow with the environment interpreter. Checks do not install dependencies, inspect business data or validate access. CJK fonts and native embedded-object behavior need separate verification.
+
+Always use the same local `--state` directory. Commands: `python scripts/monitor.py --state ./local-state import <filled.xlsx>`, `status`, `start`, `next --limit 10`, `record <batch.json>`, `alerts`, `export <folder>`. `start --force` forces a round; `frequency --months 1|3|12` changes all suppliers' schedule. Dates use Asia/Shanghai calendar rules: initially due, next due is completion date plus configured months clipped to valid month-end. Do not fabricate missed historical rounds. Active tasks freeze their supplier list.
+
+Required input keys are supplier_id, name, country (ISO alpha-2); CN needs a valid unified social credit code. Chinese headers are accepted along with original English headers. aliases, registration_id, category, owner, critical and enabled provide other data. enabled is yes/no. IDs stay text. Duplicate IDs or same-country registration IDs reject import; validate the whole file before importing. Updates use supplier_id; omission does not delete, use enabled=no to disable.
+
+Batch results are a JSON array with task_id from next, supplier_id, identity_status confirmed/uncertain, identity_basis, coverage and events. All six coverage keys are required: news, litigation, environment, financial, sanctions, esg. Each has status checked/unavailable/no_public_data, sources array and mandatory note; checked requires real URLs. Events require event_key, category, summary, level high/medium/low, verification confirmed/pending, event_date ISO or unknown, source, url, reason and recommendation. Stable event keys preserve versions; changed content re-alerts, identical content does not. Structural validation is not factual verification. Attempted checks with poor coverage can complete but limitations must remain visible.
+
+After all suppliers complete: `python scripts/monitor.py --state ./local-state report-input ./report`; `python scripts/build_report_workbook.py ./report/检查结果.json ./report`; `python scripts/build_word_report.py --folder ./report`. Report-input supplies actual date/next date/task counts; do not invent them. Workbook sheets cover summary, supplier results, alerts and coverage. Word embeds the full workbook with preview. Optional historical task export does not redefine latest task status. Review every Word page and embedded files; never omit unchecked suppliers and call the task complete.
