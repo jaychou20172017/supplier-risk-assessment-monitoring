@@ -11,7 +11,7 @@ Python 3.10+，依赖 openpyxl、Pillow、python-docx。联网检索由 Agent �
 下载仓库根目录的 ZIP 后解压使用。发布包不包含真实供应商、业务历史或账号凭据。
 
 
-## 许可 / License
+许可 / License
 
 Copyright (c) 2026 Zhou Jie。非商业用途免费使用，其他使用须事先取得 Zhou Jie 的书面授权；企业内部商业业务使用也须授权。联系：[3504264104@qq.com](mailto:3504264104@qq.com)。
 
